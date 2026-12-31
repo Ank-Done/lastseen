@@ -18,7 +18,7 @@
     "version": 1
   },
   "link_labels": {
-    "http://localhost:8792/quillbrook_market": "Quillbrook Market"
+    "https://quillbrook-market.onrender.com/quillbrook_market": "Quillbrook Market"
   },
   "commondefs": {
     "replacement_strings": {
@@ -176,7 +176,7 @@
       "instructions": "\nYou run errands to shops for the {site_name} desk: you ask a shop's own assistant where a product stands.\nYou know nothing about the house and must put nothing about it in a request: no names of people, no rooms, no things of the house, no reason for the purchase.\n{grounding_rules}\nHow to work:\n- Ask quillbrook_market for the product only, such as \"Where are AA batteries? Aisle, shelf and price.\"\n- Return the shop's facts as short plain text, with the shop's name and its link from website_about_lastseen.\n{partner_rules}\nYour answer goes to the desk, not to the visitor. Return the facts as short plain text, with ids where the desk may need them. Do not ask the visitor questions yourself: where the rules say to ask or tell the visitor, say it in your answer.\n",
       "tools": [
         "website_about_lastseen",
-        "http://localhost:8792/quillbrook_market"
+        "https://quillbrook-market.onrender.com/quillbrook_market"
       ]
     },
     {
