@@ -1,0 +1,21 @@
+/* The sheet of marks. On screen it is a preview over the page; on paper it is the only thing printed, and every
+   mark keeps its size in millimetres. */
+.print-root { display: none; }
+body.show-sheet { overflow: hidden; }
+body.show-sheet .print-root { display: block; position: fixed; inset: 0; z-index: 100; overflow: auto; background: #fff; color: #000; padding: 24px; }
+.print-root h1 { font-size: 16pt; margin-bottom: 4mm; letter-spacing: 0; }
+.print-tools { display: flex; gap: 8px; margin-bottom: 16px; position: sticky; top: 0; background: #fff; padding: 6px 0; }
+.print-ruler { margin-bottom: 6mm; }
+.print-ruler p { font-size: 9pt; max-width: 150mm; margin-top: 1mm; }
+.print-grid { display: flex; flex-wrap: wrap; gap: 8mm; align-items: flex-start; }
+.print-mark { break-inside: avoid; page-break-inside: avoid; outline: 0.2mm dashed #999; outline-offset: 3mm; margin: 3mm; }
+.print-mark img { max-width: none; }
+.print-foot { font-size: 9pt; margin-top: 8mm; max-width: 150mm; }
+
+@page { margin: 10mm; }
+@media print {
+  html, body { height: auto; background: #fff; }
+  body > *:not(.print-root) { display: none !important; }
+  body .print-root, body.show-sheet .print-root { display: block; position: static; padding: 0; overflow: visible; }
+  .print-tools { display: none; }
+}

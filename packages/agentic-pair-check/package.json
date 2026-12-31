@@ -1,0 +1,10 @@
+{
+  "name": "agentic-pair-check",
+  "version": "0.1.0",
+  "description": "Serve two agent websites under two local host names and run the Open Agentic Web Challenge checks on the pair, with one report.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": { "agentic-pair-check": "pair-check.mjs" },
+  "files": ["pair-check.mjs", "README.md"],
+  "engines": { "node": ">=22" }
+}

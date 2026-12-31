@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "quillbrook_market",
+      "front_man": "aisle_desk",
+      "aliases": [
+        "quillbrook_market",
+        "aisle_desk"
+      ],
+      "url": "quillbrook_market"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,31 @@
+/* Quillbrook Market: paper-bag brown, shelf green, a price-tag yellow. Its own look, nothing shared with Lastseen. */
+:root { --bag: #f4ead7; --ink: #23301f; --green: #1d6b4f; --tag: #f2c230; --line: #cdbf9f; --card: #fffaf0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bag); color: var(--ink); font: 17px/1.5 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+h1, h2, button, label, .sign, .mark { font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; }
+.top { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; padding: 1rem clamp(1rem, 4vw, 3rem); border-bottom: 3px double var(--green); }
+.mark { margin: 0; width: 3rem; height: 3rem; border-radius: 50% 50% 50% 6px; background: var(--green); color: var(--tag); font-size: 2rem; font-weight: 700; display: grid; place-items: center; }
+h1 { margin: 0; font-size: 1.7rem; letter-spacing: .01em; }
+.sub { margin: 0; } .demo { font-size: .85rem; opacity: .8; }
+.sign { margin: 0 0 0 auto; background: var(--tag); padding: .35rem .8rem; border-radius: 4px; font-weight: 700; transform: rotate(-1.5deg); }
+.sign:empty { display: none; }
+main { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); padding: 1.5rem clamp(1rem, 4vw, 3rem); max-width: 72rem; margin: 0 auto; }
+@media (min-width: 60rem) { main { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); } .assistant { grid-column: 1 / -1; } }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.2rem; }
+h2 { margin: 0 0 .6rem; font-size: 1.15rem; color: var(--green); }
+label { display: block; font-size: .85rem; font-weight: 700; }
+.row { display: flex; gap: .5rem; }
+input[type=search] { flex: 1; min-width: 0; font: inherit; padding: .5rem .6rem; border: 2px solid var(--ink); border-radius: 4px; background: #fff; }
+button { font-size: 1rem; font-weight: 700; padding: .5rem .9rem; border: 2px solid var(--ink); border-radius: 4px; background: var(--green); color: #fff; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--tag); outline-offset: 2px; }
+.results { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: .5rem; }
+.results li { display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; padding: .5rem .6rem; border-left: 5px solid var(--green); background: #fff; }
+.results .price { background: var(--tag); padding: 0 .4rem; border-radius: 3px; font-family: "Trebuchet MS", sans-serif; font-weight: 700; align-self: start; }
+.results .where { grid-column: 1 / -1; font-size: .92rem; }
+.results button { grid-column: 1 / -1; justify-self: start; font-size: .85rem; padding: .25rem .6rem; background: #fff; color: var(--ink); }
+.route ol { margin: .4rem 0 0 1.2rem; padding: 0; } .route p { margin: .8rem 0 0; font-weight: 700; }
+.hint { margin: 0 0 .5rem; font-size: .9rem; }
+#shelf-map svg { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); }
+footer { padding: 1rem clamp(1rem, 4vw, 3rem) 2rem; font-size: .9rem; max-width: 72rem; margin: 0 auto; }
+code { background: #fff; padding: 0 .3rem; border: 1px solid var(--line); overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) { .walk { stroke-dasharray: 6 5; animation: walk 1s linear infinite; } @keyframes walk { to { stroke-dashoffset: -11; } } }

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quillbrook Market: find it on the shelf</title>
+  <meta name="description" content="Shelf map of Quillbrook Market, an invented neighbourhood supermarket. Find the aisle and shelf of a product and the way from the sign where you stand.">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./shop.css">
+  <link rel="stylesheet" href="./assistant.css">
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <p class="mark" aria-hidden="true">Q</p>
+    <div>
+      <h1>Quillbrook Market</h1>
+      <p class="sub">Find it on the shelf. <span class="demo">An invented shop, made to show how one site's assistant asks another's.</span></p>
+    </div>
+    <p id="sign-note" class="sign" role="status"></p>
+  </header>
+
+  <main>
+    <section class="finder" aria-labelledby="find-heading">
+      <h2 id="find-heading">Where is it?</h2>
+      <form id="find-form" role="search">
+        <label for="find-input">Product</label>
+        <div class="row">
+          <input id="find-input" name="q" type="search" autocomplete="off" placeholder="batteries, oat drink, velas…">
+          <button type="submit">Find</button>
+        </div>
+      </form>
+      <ol id="results" class="results" aria-live="polite"></ol>
+      <div id="route" class="route" aria-live="polite"></div>
+    </section>
+
+    <section class="map" aria-labelledby="map-heading">
+      <h2 id="map-heading">Shelf map</h2>
+      <p class="hint">Aisles 1 to 5. Round marks are the signs with a code to scan; yours is filled.</p>
+      <div id="shelf-map"></div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the aisle desk</h2>
+      <p>The assistant reads the same shelf plan as this page: aisle, shelf, price and the way from a sign. It cannot take orders or tell how many are left.</p>
+      <p class="assistant-note">Your messages and this page's shelf data go to the AI provider you choose in the settings below. Nothing is sent to Quillbrook.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <p>Quillbrook Market · every day 8:00 to 21:00 · Prices in Mexican pesos. Shelf plan, not a stock count.</p>
+    <p>Other assistants may ask this site's network at <code id="network-url"></code>. It shares only what this page shows.</p>
+  </footer>
+</body>
+</html>

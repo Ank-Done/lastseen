@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "lastseen",
+      "front_man": "lastseen_desk",
+      "aliases": [
+        "lastseen",
+        "lastseen_desk"
+      ],
+      "url": "lastseen"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

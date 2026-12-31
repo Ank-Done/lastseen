@@ -1,0 +1,98 @@
+{
+  "brand": "Lastseen Assistant",
+  "networks": [
+    {
+      "name": "lastseen",
+      "front_man": "lastseen_desk",
+      "hocon": "./lastseen.network.json",
+      "description": "Ask where a thing was last seen in the house, who the record says had it, and be led to it.",
+      "tags": [
+        "agentified-website",
+        "lost-things",
+        "home"
+      ],
+      "sample_queries": [
+        "Where are my keys?",
+        "Who had the keys last?",
+        "Take me to the laptop charger.",
+        "I just left the umbrella in the hall, please note it.",
+        "What may I see in this house?",
+        "Who stole my wallet?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8792"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions. The site calls the partner sites in allowed_peers only after the visitor agrees on a card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "lastseen",
+    "front_man": "lastseen_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#c2410c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "lastseen",
+        "front_man": "lastseen_desk",
+        "aliases": [
+          "lastseen",
+          "lastseen_desk"
+        ],
+        "url": "lastseen"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "about_lastseen",
+      "where_is",
+      "list_things",
+      "list_landmarks",
+      "where_am_i",
+      "show_on_map",
+      "start_guide",
+      "stop_guide",
+      "who_had_it",
+      "report_sighting",
+      "my_rights"
+    ]
+  },
+  "x_lastseen": {
+    "partner_shop": {
+      "name": "Quillbrook Market",
+      "page": "http://localhost:8792/",
+      "network": "http://localhost:8792/quillbrook_market"
+    }
+  }
+}

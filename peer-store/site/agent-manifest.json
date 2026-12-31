@@ -1,0 +1,82 @@
+{
+  "brand": "Quillbrook Market Assistant",
+  "networks": [
+    {
+      "name": "quillbrook_market",
+      "front_man": "aisle_desk",
+      "hocon": "./quillbrook_market.network.json",
+      "description": "Ask where a product stands in Quillbrook Market and how to walk there from a sign.",
+      "tags": [
+        "agentified-website",
+        "supermarket",
+        "shelf-map"
+      ],
+      "sample_queries": [
+        "Where are the AA batteries?",
+        "How do I get to the oat milk from sign S2?",
+        "What is in aisle 3?",
+        "Show me the candles on the shelf map.",
+        "Can you deliver two bags of rice to my home?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "quillbrook_market",
+    "front_man": "aisle_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d6b4f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "quillbrook_market",
+        "front_man": "aisle_desk",
+        "aliases": [
+          "quillbrook_market",
+          "aisle_desk"
+        ],
+        "url": "quillbrook_market"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "shop_info",
+      "find_product",
+      "list_aisles",
+      "route_from_sign",
+      "show_on_shelf_map"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lastseen assistant: the demo house</title>
+  <meta name="description" content="The Lastseen agents on the demo house: ask where a thing was last seen, who the record says had it, and be led to it. All data on this page is invented.">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./assistant.css">
+  <style>
+    :root { --ls-ink: #1c1917; --ls-paper: #faf7f2; --ls-accent: #c2410c; }
+    body { margin: 0; background: var(--ls-paper); color: var(--ls-ink); font: 17px/1.5 system-ui, "Segoe UI", sans-serif; }
+    header, main, footer { max-width: 60rem; margin: 0 auto; padding: 1rem clamp(1rem, 4vw, 2rem); }
+    h1 { margin: 0; font-size: 1.6rem; } h1 span { color: var(--ls-accent); }
+    .demo { display: inline-block; margin: .5rem 0 0; padding: .15rem .6rem; border: 2px solid var(--ls-accent); border-radius: 999px; font-weight: 600; font-size: .9rem; }
+    a { color: var(--ls-accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Last<span>seen</span>: the assistant</h1>
+    <p class="demo">Demo house: every person, thing and time on this page is invented</p>
+    <p>This page runs the same agents as <a href="./">the app</a>, on a small house that lives only in this page. Nothing is stored.</p>
+  </header>
+  <main><div id="agent-chat"></div></main>
+  <footer>
+    <p>Other agent sites may run this site's network, <code>lastseen</code>. They get answers about this demo house only.</p>
+  </footer>
+  <script type="module">
+    let agent;
+    try {
+      agent = await import("./agent/actions.js");
+    } catch (error) {
+      agent = await import(new URL("./src/agent/published.ts", document.baseURI).href);
+    }
+    // The member Beto: one room of the demo house is hidden from him, so the rules can be seen at work.
+    const query = new URLSearchParams(location.search);
+    const chat = await agent.mountAssistant(document.querySelector("#agent-chat"), agent.fakeHouse({ as: "m-beto" }), { lang: query.get("lang") === "es" ? "es" : "en" });
+    // assistant.html?walk=1 starts the walk without a key at once.
+    if (query.has("walk")) await chat.walk();
+  </script>
+</body>
+</html>

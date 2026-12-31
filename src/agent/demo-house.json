@@ -1,0 +1,38 @@
+{
+  "note": "Invented demo data. Every person, thing and time here is made up. Times are minutes before 'now'.",
+  "house": { "id": "demo-house", "name": "Demo house", "demo": true },
+  "members": [
+    { "id": "m-ana", "name": "Ana", "colour": "#c2410c", "rights": "owner" },
+    { "id": "m-beto", "name": "Beto", "colour": "#0f766e", "rights": "member" },
+    { "id": "m-visit", "name": "Visitor", "colour": "#6d28d9", "rights": "guest" }
+  ],
+  "rooms": [
+    { "id": "r-hall", "name": "Hall", "floor": [[0, 0], [2, 0], [2, 3], [0, 3]], "level": 0, "height": 2.5 },
+    { "id": "r-kitchen", "name": "Kitchen", "floor": [[2, 0], [6, 0], [6, 3], [2, 3]], "level": 0, "height": 2.5 },
+    { "id": "r-living", "name": "Living room", "floor": [[0, 3], [6, 3], [6, 8], [0, 8]], "level": 0, "height": 2.5 },
+    { "id": "r-study", "name": "Study", "floor": [[6, 3], [9, 3], [9, 8], [6, 8]], "level": 0, "height": 2.5, "onlyFor": ["m-ana"] }
+  ],
+  "anchors": [
+    { "id": "a-door", "name": "Front door", "roomId": "r-hall", "at": [1, 1.4, 0.05] },
+    { "id": "a-fridge", "name": "Fridge", "roomId": "r-kitchen", "at": [5.6, 1.2, 0.4] },
+    { "id": "a-shelf", "name": "Bookshelf", "roomId": "r-living", "at": [0.2, 1.3, 6] }
+  ],
+  "things": [
+    { "id": "t-keys", "name": "Keys", "otherNames": ["llaves", "house keys"], "ownerId": "m-ana" },
+    { "id": "t-wallet", "name": "Wallet", "otherNames": ["cartera", "billetera"], "ownerId": "m-ana" },
+    { "id": "t-charger", "name": "Phone charger", "otherNames": ["cargador"], "ownerId": "m-beto" },
+    { "id": "t-charger2", "name": "Laptop charger", "otherNames": ["cargador"], "ownerId": "m-ana" },
+    { "id": "t-passport", "name": "Passport", "otherNames": ["pasaporte"], "ownerId": "m-ana" },
+    { "id": "t-umbrella", "name": "Umbrella", "otherNames": ["paraguas"] }
+  ],
+  "sightings": [
+    { "id": "s1", "thingId": "t-keys", "minutesAgo": 610, "by": { "kind": "member", "id": "m-ana" }, "what": "left", "roomId": "r-hall", "at": [1.2, 0.9, 0.3], "doubt": 0.2, "how": "label-and-anchor" },
+    { "id": "s2", "thingId": "t-keys", "minutesAgo": 95, "by": { "kind": "member", "id": "m-beto" }, "what": "took", "note": "Borrowed for the car" },
+    { "id": "s3", "thingId": "t-keys", "minutesAgo": 40, "by": { "kind": "member", "id": "m-beto" }, "what": "left", "roomId": "r-kitchen", "at": [5.1, 0.92, 0.6], "doubt": 0.25, "how": "label-and-anchor" },
+    { "id": "s4", "thingId": "t-wallet", "minutesAgo": 1500, "by": { "kind": "camera", "id": "cam-living" }, "what": "seen", "roomId": "r-living", "at": [3.2, 0.45, 5.5], "doubt": 1.1, "how": "camera" },
+    { "id": "s5", "thingId": "t-charger", "minutesAgo": 200, "by": { "kind": "member", "id": "m-beto" }, "what": "took" },
+    { "id": "s6", "thingId": "t-charger2", "minutesAgo": 3000, "by": { "kind": "member", "id": "m-ana" }, "what": "left", "roomId": "r-living", "at": [0.4, 0.3, 6.2], "doubt": 0.8, "how": "by-hand" },
+    { "id": "s7", "thingId": "t-passport", "minutesAgo": 20000, "by": { "kind": "member", "id": "m-ana" }, "what": "left", "roomId": "r-study", "at": [8, 0.7, 5], "doubt": 0.3, "how": "label-and-anchor" }
+  ],
+  "cameras": [{ "id": "cam-living", "name": "Living room camera" }]
+}

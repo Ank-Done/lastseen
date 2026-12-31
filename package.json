@@ -1,0 +1,36 @@
+{
+  "name": "lastseen",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Where is it, and who had it last: a house you scan once, things you label, and agents that answer only from what was measured.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "agents": "node networks/build.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.3",
+    "jsqr": "^1.4.0",
+    "onnxruntime-web": "1.31.1",
+    "qrcode-generator": "^2.0.4",
+    "three": "^0.188.0",
+    "trystero": "0.27.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "fake-indexeddb": "^6.2.9",
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@trystero-p2p/nostr": "0.27.0",
+    "@trystero-p2p/core": "0.27.0"
+  }
+}

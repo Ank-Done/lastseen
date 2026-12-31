@@ -1,0 +1,14 @@
+# Headers for a static host that reads this file (Cloudflare Pages, Netlify). GitHub Pages sends
+# Access-Control-Allow-Origin: * on every file by itself and cannot set the sandbox worker's policy.
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/quillbrook_market.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/*
+  Access-Control-Allow-Origin: *
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
