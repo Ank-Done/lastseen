@@ -10,7 +10,7 @@ It is a static web site. There is no server of ours, no account, and nothing to 
 
 ## Try it
 
-Open the site and ask "Where are the keys?" in the demo house. The house, its family and their week are invented.
+Open https://ank-done.github.io/lastseen/ and ask "Where are the keys?" in the demo house. The house, its family and their week are invented.
 Everything works without an AI key, except a free conversation with the assistant; "Walk through without a key" on
 the assistant screen shows, step by step, what the agents would call and what comes back.
 
