@@ -11,7 +11,7 @@ import { runWalk } from './walk'
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, '../..')
 const BASE = 'http://127.0.0.1:8791'
-const SHOP = 'http://localhost:8792/quillbrook_market'
+const SHOP = 'https://quillbrook-market.onrender.com/quillbrook_market'
 const json = (file: string) => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
 // The runtime is plain JavaScript that TypeScript must not check: load it by URL.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -186,7 +186,7 @@ describe('the published network and manifest', () => {
     let fetched = 0
     const ctx = context(null, { requestConsent: async () => 'decline', resolveRemote: async () => { fetched += 1; throw new Error('must not be reached') } })
     const reply = await runner.dispatchToolCall(ctx, { kind: 'remote', url: SHOP, label: 'Quillbrook Market' }, { request: 'Where are AA batteries?' }, null, [])
-    expect(reply).toMatch(/^The user declined to contact localhost:8792/)
+    expect(reply).toMatch(/^The user declined to contact quillbrook-market\.onrender\.com/)
     expect(fetched).toBe(0)
   })
 
@@ -210,9 +210,9 @@ describe('the published network and manifest', () => {
 
   it('a cycle between sites stops', async () => {
     const remotes = new remoteJs.RemoteRegistry()
-    const key = remotes.cacheKey('http://localhost:8792', 'quillbrook_market')
-    expect(() => remotes.checkCycle([`${BASE}::lastseen`, key], 'http://localhost:8792', 'quillbrook_market')).toThrow(/composition cycle detected/)
-    expect(() => remotes.checkCycle(['a', 'b', 'c', 'd', 'e'], 'http://localhost:8792', 'quillbrook_market')).toThrow(/depth limit/)
+    const key = remotes.cacheKey(new URL(SHOP).origin, 'quillbrook_market')
+    expect(() => remotes.checkCycle([`${BASE}::lastseen`, key], new URL(SHOP).origin, 'quillbrook_market')).toThrow(/composition cycle detected/)
+    expect(() => remotes.checkCycle(['a', 'b', 'c', 'd', 'e'], new URL(SHOP).origin, 'quillbrook_market')).toThrow(/depth limit/)
     const cycle = Object.assign(new Error('composition cycle detected'), { code: 'COMPOSITION_CYCLE' })
     const ctx = context(null, { requestConsent: async () => 'allow', resolveRemote: async () => { throw cycle } })
     const reply = await runner.dispatchToolCall(ctx, { kind: 'remote', url: SHOP, label: 'Quillbrook Market' }, { request: 'x' }, null, [])

@@ -420,8 +420,15 @@ export class HouseView {
       this.house.remove(o); const m = o as THREE.Mesh; m.geometry?.dispose();
       const mat = m.material as THREE.MeshBasicMaterial | undefined; mat?.map?.dispose(); mat?.dispose();
     }
+    // The tall pin and its ring would stand through the middle of the photo: while a relief is shown they give way
+    // to a small mark at the thing's place.
+    for (const o of [...this.scene.children]) { if (o.userData.reliefMark) this.scene.remove(o); if (o.userData.focus) o.visible = !obj; }
     if (obj) {
       obj.userData.relief = true; this.house.add(obj);
+      if (this.focusAt) {
+        const dot = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), new THREE.MeshBasicMaterial({ color: ROSA }));
+        dot.position.set(this.focusAt[0], this.focusAt[1] + 0.04, this.focusAt[2]); dot.userData.reliefMark = true; this.scene.add(dot);
+      }
       if (from && towards) {
         if (this.mode !== 'orbit') this.setMode('orbit');
         const eye = new THREE.Vector3(from[0], from[1], from[2]), at = new THREE.Vector3(towards[0], towards[1], towards[2]);

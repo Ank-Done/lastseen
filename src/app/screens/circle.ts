@@ -108,7 +108,11 @@ export function circleScreen(ctx: Ctx): Screen {
     house && m.id !== mine.id && share.peers.includes(m.name) ? h('span', { class: 'person-on' }, tr(' linked now', ' enlazado ahora')) : null,
     house && owner && m.id !== mine.id ? h('div', { class: 'person-tools' },
       m.rights === 'guest' ? endDate(m) : null,
-      h('button', { class: 'link link-danger', type: 'button', onclick: () => void remove(m) }, tr('Take out', 'Sacar'))) : null)));
+      h('button', { class: 'link link-danger', type: 'button', onclick: () => void remove(m) }, tr('Take out', 'Sacar'))) : null,
+    // A guest whose last day has passed gets nothing, but is still in the house until somebody takes them out.
+    house && owner && m.id !== mine.id && m.until !== undefined && m.until < Date.now() ? h('p', { class: 'notice person-over' },
+      tr(`${m.name}'s last day has passed. They get nothing any more, but their device can still notice when a device of the house is online, until you take them out. `, `El último día de ${m.name} ya pasó. Ya no recibe nada, pero su dispositivo todavía puede notar cuándo hay un dispositivo de la casa en línea, hasta que lo saques. `),
+      h('button', { class: 'btn btn-small', type: 'button', onclick: () => void remove(m) }, tr(`Take ${m.name} out`, `Sacar a ${m.name}`))) : null)));
   paintPeople();
 
   // ---------- the link, in plain words ----------
@@ -142,6 +146,9 @@ export function circleScreen(ctx: Ctx): Screen {
   if (house) fill(fileBox,
     h('summary', null, tr('Send the house as a file instead', 'Mejor enviar la casa como archivo')),
     others.length ? h('p', null, tr('The file is encrypted and only the device of the person it is made for can open it. Send it any way you like.', 'El archivo va cifrado y solo lo puede abrir el dispositivo de la persona para quien se hace. Envíalo como quieras.')) : null,
+    others.length ? h('p', { class: 'hint' }, owner
+      ? tr('Somebody whose device was off for more than two weeks after a person was taken out does not find the house by itself any more. Give them their file: once they open it, their device finds the house again.', 'Alguien cuyo dispositivo estuvo apagado más de dos semanas después de que se sacó a una persona ya no encuentra la casa por sí solo. Dale su archivo: al abrirlo, su dispositivo vuelve a encontrar la casa.')
+      : tr('Was this device off for more than two weeks? If somebody was taken out meanwhile, it does not find the house by itself any more. Ask the owner for your file and open it here: then it finds the house again.', '¿Este dispositivo estuvo apagado más de dos semanas? Si mientras tanto se sacó a alguien, ya no encuentra la casa por sí solo. Pide tu archivo a quien es dueño y ábrelo aquí: así vuelve a encontrarla.')) : null,
     others.length ? h('div', { class: 'row-form' }, others.map(fileFor)) : h('p', { class: 'hint' }, tr('A file is made for one person who is already in the house. Invite them first.', 'Un archivo se hace para una persona que ya está en la casa. Primero invítala.')),
     takeFile, h('label', { class: 'btn', for: 'house-file', tabIndex: 0, role: 'button', onkeydown: (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); takeFile.click(); } } }, tr('Open a file somebody sent me', 'Abrir un archivo que me enviaron')));
 

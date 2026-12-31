@@ -11,7 +11,8 @@ Two agent websites for the Open Agentic Web Challenge (Worldwide Agentic Web MVP
 
 ```shell
 git clone https://github.com/cognizant-ai-labs/agentic-web .work/agents/agentic-web   # once; any folder, see --skill
-node networks/build.mjs                       # shop at http://localhost:8792/
+node networks/build.mjs                       # with the public shop, https://quillbrook-market.onrender.com/
+node networks/build.mjs --shop http://localhost:8792/   # to try both sites on this computer; do not commit this build
 node networks/build.mjs --shop https://example.org/quillbrook/   # before hosting: the shop's real folder
 npm run build                                 # the page, with agent/actions.js
 ```
@@ -50,7 +51,7 @@ Two host names, because the runtime keeps the visitor's key in a cookie that one
 
 ## Linked site
 
-- The home's `errands` agent may call `http://localhost:8792/quillbrook_market` (replace before hosting).
+- The home's `errands` agent may call `https://quillbrook-market.onrender.com/quillbrook_market`.
 - Before any contact the chat shows a card with the shop's name, its host and the first 140 characters of the
   request. "Always allow" skips the card for that host until the page is reloaded.
 - A request holds the product only. The agent is told never to put people, rooms or things of the house in it; the

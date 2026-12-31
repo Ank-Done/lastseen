@@ -5,8 +5,9 @@
 //
 //   node networks/build.mjs [--shop <shop site URL>] [--check] [--skill <agentify-website folder>]
 //
-// --shop is the folder the shop is served from. Default: http://localhost:8792/ (the home is then opened as
-// http://127.0.0.1:8791/, another host name, so the runtime's key cookie is not shared between the two).
+// --shop is the address the shop is served from. Default: the public shop. To try both sites on this computer pass
+// --shop http://localhost:8792/ and open the home as http://127.0.0.1:8791/ (another host name, so the runtime's key
+// cookie is not shared between the two). Build again without --shop before you commit.
 // The real build and checks are the challenge's own script, skills/agentify-website/scripts/build_network.mjs.
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -27,7 +28,7 @@ if (!existsSync(builder)) {
   process.exit(2);
 }
 
-const shopBase = new URL(option("--shop", "http://localhost:8792/"));
+const shopBase = new URL(option("--shop", "https://quillbrook-market.onrender.com/"));
 if (!shopBase.pathname.endsWith("/")) shopBase.pathname += "/";
 const shopNetwork = new URL("quillbrook_market", shopBase).href;
 // The runtime names a partner tool after the whole path of its URL.

@@ -27,6 +27,7 @@
 .slip-note { font-style: italic; color: var(--ink-soft); }
 .slip-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 
+.person-over { flex-basis: 100%; margin: 6px 0 2px; }
 .what-it-is { font-size: 1.02rem; font-weight: 600; color: var(--ink); max-width: 34ch; margin: 0 0 4px; }
 .evidence { display: flex; flex-direction: column; gap: 6px; }
 .relief { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; margin-top: 6px; }

@@ -27,7 +27,9 @@ function fill(target: Book, h: House): void {
   Object.assign(target.house, { id: h.id, name: v.house.name, rooms: v.house.rooms.map(r => ({ ...r })), anchors: v.house.anchors.map(a => ({ ...a })), scan: v.house.scan });
   target.things = v.things.map(t => ({ ...t }));
   target.members = v.members.map(m => ({ ...m }));
-  target.sightings = v.sightings.filter(s => !s.retracted).map(s => ({ ...s.sighting, at: s.when }));
+  // The key of a report on screen is its entry in the record: the id inside it is chosen by its reporter, and two
+  // reporters may have chosen the same one. Both are then shown, neither hides the other.
+  target.sightings = v.sightings.filter(s => !s.retracted).map(s => ({ ...s.sighting, id: s.entryId, at: s.when }));
   target.cameras = v.cameras.map(c => ({ id: c.id, name: { en: c.name, es: c.name }, roomId: c.roomId ?? '', at: [0, 0, 0] }));
   target.meId = h.myId;
   known = {
