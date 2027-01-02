@@ -78,7 +78,8 @@ export function start(root: HTMLElement): Ctx {
       const url = new URL(location.href); url.searchParams.delete('lang');
       if (url.search !== location.search) location.replace(url.href); else location.reload();
     } },
-      getLang() === 'en' ? 'Español' : 'English');
+      // On a small phone there is only room for the two letters; readers of the screen still get the word.
+      h('span', { class: 'lang-word' }, getLang() === 'en' ? 'Español' : 'English'), h('span', { class: 'lang-short', 'aria-hidden': 'true' }, getLang() === 'en' ? 'ES' : 'EN'));
     rail.replaceChildren(
       h('a', { class: 'brand', href: '#/' }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }), 'Lastseen'),
       h('div', { class: 'rail-links' }, [...routes.entries()].map(([id, r]) => link(id, `${id === 'seen' ? 'is-seen' : ''}${r.bar ? ' in-bar' : ''}`))),
